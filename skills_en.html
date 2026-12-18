@@ -1,355 +1,814 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Portfolio - Skills</title>
 
-<!-- Importation de la police Poppins depuis Google Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 
 <style>
-/* ------------------- VARIABLES CSS ------------------- */
+
+/* ================= VARIABLES ================= */
+
 :root {
-    --primary: #4f46e5;
-    --secondary: #ff6584;
-    --light-bg: #f5f5f5;
-    --dark-bg: #121212;
-    --light-card: #fff;
-    --dark-card: #1e1e1e;
-    --text-light: #222;
-    --text-dark: #e0e0e0;
-    --glow-light: rgba(79,70,229,0.5);
-    --glow-dark: rgba(255,101,132,0.6);
+    --primary:#4f46e5;
+    --secondary:#ff6584;
+
+    --light-bg:#f5f5f5;
+    --dark-bg:#121212;
+
+    --light-card:#fff;
+    --dark-card:#1e1e1e;
+
+    --text-light:#222;
+    --text-dark:#e0e0e0;
+
+    --glow-light:rgba(79,70,229,0.5);
+    --glow-dark:rgba(255,101,132,0.6);
 }
 
-/* ------------------- RESET CSS ------------------- */
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/* ================= RESET ================= */
 
-/* ------------------- BODY ------------------- */
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+/* ================= BODY ================= */
+
 body {
-    font-family: 'Poppins', sans-serif;
-    background: var(--light-bg);
-    color: var(--text-light);
-    transition: 0.3s;
-    overflow-x: hidden;
+    font-family:'Poppins',sans-serif;
+    background:var(--light-bg);
+    color:var(--text-light);
+    transition:0.3s;
+    overflow-x:hidden;
 }
+
 body.dark {
-    background: var(--dark-bg);
-    color: var(--text-dark);
+    background:var(--dark-bg);
+    color:var(--text-dark);
 }
 
-/* ------------------- HEADER ------------------- */
+/* ================= HEADER ================= */
+
 header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    padding: 20px 50px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    backdrop-filter: blur(12px);
-    background: rgba(255,255,255,0.9);
-    border-bottom: 1px solid #ccc;
-    z-index: 1000;
-    transition: 0.3s;
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 50px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,0.9);
+
+    border-bottom:1px solid #ccc;
+    z-index:1000;
+
+    transition:0.3s;
 }
+
 body.dark header {
-    background: rgba(18,18,18,0.9);
-    border-color: #333;
+    background:rgba(18,18,18,0.9);
+    border-color:#333;
 }
+
 header h1 {
-    font-size: 1.8rem;
-    font-weight: 700;
-    opacity: 0;
-    transform: translateY(40px);
-    transition: all 0.8s ease-out;
+    font-size:1.8rem;
+    font-weight:700;
+
+    opacity:0;
+    transform:translateY(40px);
+
+    transition:all 0.8s ease-out;
+    white-space:nowrap;
 }
 
-/* ------------------- NAVIGATION ------------------- */
+header h1.show {
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ================= NAVIGATION ================= */
+
+nav {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
 nav a {
-    margin-left: 30px;
-    color: inherit;
-    text-decoration: none;
-    font-weight: 500;
-    position: relative;
-}
-nav a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -6px;
-    width: 0%;
-    height: 2px;
-    background: var(--primary);
-    transition: 0.3s;
-}
-body.dark nav a::after {
-    background: var(--secondary);
-}
-nav a:hover::after, nav a.active::after {
-    width: 100%;
+    margin-left:30px;
+
+    color:inherit;
+    text-decoration:none;
+    font-weight:500;
+
+    position:relative;
+
+    opacity:0;
+    transform:translateY(40px);
+
+    transition:all 0.8s ease-out;
 }
 
-/* ------------------- BOUTONS THEME ET LANGUE ------------------- */
-.header-buttons {
-    display: flex;
-    gap: 10px;
-    align-items: center;
+nav a.show {
+    opacity:1;
+    transform:translateY(0);
 }
+
+nav a::after {
+    content:"";
+
+    position:absolute;
+    left:0;
+    bottom:-6px;
+
+    width:0%;
+    height:2px;
+
+    background:var(--primary);
+    transition:0.3s;
+}
+
+body.dark nav a::after {
+    background:var(--secondary);
+}
+
+nav a:hover::after,
+nav a.active::after {
+    width:100%;
+}
+
+/* ================= HEADER BUTTONS ================= */
+
+.header-buttons {
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-shrink:0;
+}
+
 .theme-toggle,
 .lang-toggle {
-    padding: 10px 20px;
-    border-radius: 50px;
-    border: none;
-    cursor: pointer;
-    font-weight: 600;
-    color: white;
-    background: linear-gradient(45deg, var(--primary), var(--secondary));
-    transition: transform 0.3s, box-shadow 0.3s;
+    padding:10px 20px;
+
+    border-radius:50px;
+    border:none;
+
+    cursor:pointer;
+    font-weight:600;
+    color:white;
+
+    background:linear-gradient(
+        45deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    transition:transform 0.3s,box-shadow 0.3s;
 }
+
 .theme-toggle:hover,
 .lang-toggle:hover {
-    transform: scale(1.2) rotate(6deg);
-    box-shadow: 0 0 25px var(--glow-light);
+    transform:scale(1.2) rotate(6deg);
+    box-shadow:0 0 25px var(--glow-light);
 }
+
 body.dark .theme-toggle:hover,
 body.dark .lang-toggle:hover {
-    box-shadow: 0 0 30px var(--glow-dark);
+    box-shadow:0 0 30px var(--glow-dark);
 }
 
-/* ------------------- MAIN ------------------- */
+/* ================= MAIN ================= */
+
 main {
-    min-height: 100vh;
-    padding: 140px 20px 50px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+    min-height:100vh;
+    padding:140px 20px 50px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
 }
+
 main h2 {
-    font-size: 3rem;
-    margin-bottom: 20px;
-    opacity: 0;
-    transform: translateY(40px);
-    transition: all 0.8s ease-out;
+    font-size:3rem;
+    margin-bottom:20px;
+
+    opacity:0;
+    transform:translateY(40px);
+
+    transition:all 0.8s ease-out;
 }
+
 h2.show {
-    opacity: 1;
-    transform: translateY(0);
-    text-shadow: 0 0 5px var(--glow-light), 0 0 10px var(--glow-light);
+    opacity:1;
+    transform:translateY(0);
+
+    text-shadow:
+        0 0 5px var(--glow-light),
+        0 0 10px var(--glow-light);
 }
+
 body.dark h2.show {
-    text-shadow: 0 0 5px var(--glow-dark), 0 0 10px var(--glow-dark);
+    text-shadow:
+        0 0 5px var(--glow-dark),
+        0 0 10px var(--glow-dark);
 }
 
-/* ------------------- CARDS ------------------- */
+/* ================= CARDS ================= */
+
 .cards {
-    width: 100%;
-    max-width: 1000px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 30px;
-    margin-top: 20px;
+    width:100%;
+    max-width:1000px;
+
+    display:grid;
+    grid-template-columns:repeat(
+        auto-fit,
+        minmax(250px,1fr)
+    );
+
+    gap:30px;
+    margin-top:20px;
 }
+
 .card {
-    background: var(--light-card);
-    padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-    text-align: center;
-    transition: 0.3s;
-    opacity: 0;
-    transform: translateY(40px);
+    background:var(--light-card);
+
+    padding:30px;
+    border-radius:20px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+
+    text-align:center;
+
+    transition:0.3s;
+
+    opacity:0;
+    transform:translateY(40px);
 }
+
 body.dark .card {
-    background: var(--dark-card);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-}
-.card.show { opacity: 1; transform: translateY(0); }
-.card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px var(--glow-light); }
-body.dark .card:hover { box-shadow: 0 15px 35px var(--glow-dark); }
-.card h3, .card p {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: all 0.8s ease-out;
-}
-.card h3.show, .card p.show {
-    opacity: 1;
-    transform: translateY(0);
+    background:var(--dark-card);
+    box-shadow:0 8px 20px rgba(0,0,0,0.5);
 }
 
-/* ------------------- AUDIO BUTTON ------------------- */
+.card.show {
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card:hover {
+    transform:translateY(-10px);
+    box-shadow:0 15px 35px var(--glow-light);
+}
+
+body.dark .card:hover {
+    box-shadow:0 15px 35px var(--glow-dark);
+}
+
+.card h3,
+.card p {
+    opacity:0;
+    transform:translateY(40px);
+
+    transition:all 0.8s ease-out;
+}
+
+.card h3.show,
+.card p.show {
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ================= AUDIO ================= */
+
 .audio-toggle {
-    font-size: 1.2rem;
-    padding: 5px 10px;
-    margin-top: 10px;
-    cursor: pointer;
-    border-radius: 10px;
-    border: none;
-    background: linear-gradient(45deg, var(--primary), var(--secondary));
-    color: white;
-    transition: transform 0.3s, box-shadow 0.3s;
+    font-size:1.2rem;
+
+    padding:5px 10px;
+    margin-top:10px;
+
+    cursor:pointer;
+    border-radius:10px;
+    border:none;
+
+    background:linear-gradient(
+        45deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color:white;
+
+    transition:transform 0.3s,box-shadow 0.3s;
 }
+
 .audio-toggle:hover {
-    transform: scale(1.1);
-    box-shadow: 0 0 15px var(--glow-light);
+    transform:scale(1.1);
+    box-shadow:0 0 15px var(--glow-light);
 }
+
 body.dark .audio-toggle:hover {
-    box-shadow: 0 0 20px var(--glow-dark);
+    box-shadow:0 0 20px var(--glow-dark);
 }
 
-/* ------------------- LECTEUR AUDIO ------------------- */
 .audio-player {
-    margin-top: 10px;
-    width: 100%;
-    display: none;
-    border-radius: 10px;
-    padding: 5px;
-    background-color: #f0f0f0; /* clair intégré */
-    color: #222;
+    margin-top:10px;
+    width:100%;
+
+    display:none;
+
+    border-radius:10px;
+    padding:5px;
+
+    background-color:#f0f0f0;
+    color:#222;
 }
+
 body.dark .audio-player {
-    background-color: #2c2c2c; /* gris foncé */
-    color: #e0e0e0;
+    background-color:#2c2c2c;
+    color:#e0e0e0;
 }
 
-/* ------------------- FOOTER ------------------- */
+/* ================= FOOTER ================= */
+
 footer {
-    text-align: center;
-    padding: 30px 0;
-    border-top: 1px solid #ccc;
+    text-align:center;
+    padding:30px 20px;
+    border-top:1px solid #ccc;
 }
-body.dark footer { border-color: #333; }
 
-/* ------------------- MEDIA QUERIES ------------------- */
-@media(max-width:768px) {
-    header { padding: 15px 20px; }
-    nav a { margin-left: 15px; font-size: 0.9rem; }
+body.dark footer {
+    border-color:#333;
 }
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px) {
+
+    header {
+        padding:15px 20px;
+        flex-wrap:wrap;
+    }
+
+    nav {
+        order:3;
+        width:100%;
+        justify-content:center;
+        gap:18px;
+    }
+
+    nav a {
+        margin:0;
+        font-size:0.9rem;
+    }
+
+    header h1 {
+        font-size:1.35rem;
+    }
+
+    main {
+        padding-top:155px;
+    }
+}
+
+@media(max-width:480px) {
+
+    main h2 {
+        font-size:2.2rem;
+    }
+
+    .theme-toggle,
+    .lang-toggle {
+        padding:8px 13px;
+    }
+
+    .cards {
+        grid-template-columns:1fr;
+    }
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition-duration:0.01ms !important;
+        animation-duration:0.01ms !important;
+    }
+}
+
 </style>
 </head>
 
 <body>
+
+<!-- ================= HEADER ================= -->
+
 <header>
+
     <h1>Lucas Lara Peyrière</h1>
-    <nav>
-        <a href="home_en.html" class="active">Home</a>
-        <a href="skills_en.html">Skills</a>
+
+    <nav aria-label="Main navigation">
+
+        <a href="home_en.html">Home</a>
+
+        <a href="skills_en.html"
+           class="active"
+           aria-current="page">
+           Skills
+        </a>
+
         <a href="projects_en.html">Projects</a>
+
         <a href="contact_en.html">Contact</a>
+
     </nav>
+
     <div class="header-buttons">
-        <button class="theme-toggle">🌙</button>
-        <button class="lang-toggle">ES</button>
+
+        <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle dark mode">
+            🌙
+        </button>
+
+        <button
+            class="lang-toggle"
+            type="button"
+            aria-label="Change language">
+            FR
+        </button>
+
     </div>
+
 </header>
 
+
+<!-- ================= MAIN ================= -->
+
 <main>
+
     <h2>My Skills</h2>
+
     <div class="cards">
-        <div class="card">
+
+        <article class="card">
+
             <h3>Programming</h3>
+
             <p>HTML, CSS, JavaScript, C/C++</p>
-        </div>
-        <div class="card">
-            <h3>Manual labor</h3>
-            <p>Phone repair and electronic troubleshooting</p>
-        </div>
-        <div class="card">
+
+        </article>
+
+
+        <article class="card">
+
+            <h3>Practical Skills</h3>
+
+            <p>
+                Phone repair and electronic troubleshooting
+            </p>
+
+        </article>
+
+
+        <article class="card">
+
             <h3>Music</h3>
-            <p>Small-scale productions and the use of audio software</p>
-            <button class="audio-toggle">+</button>
-            <audio class="audio-player" controls>
-                <source src="techno-music.mp3" type="audio/mpeg">
+
+            <p>
+                Small-scale music productions and the use of audio software
+            </p>
+
+            <button
+                class="audio-toggle"
+                type="button"
+                aria-expanded="false">
+                +
+            </button>
+
+            <audio
+                class="audio-player"
+                controls
+                preload="none">
+
+                <source
+                    src="techno-music.mp3"
+                    type="audio/mpeg">
+
                 Your browser does not support the audio element.
+
             </audio>
-        </div>
-        <div class="card">
+
+        </article>
+
+
+        <article class="card">
+
             <h3>Bilingual</h3>
-            <p>I speak Spanish fluently, so I can build websites in Spanish.</p>
-        </div>
+
+            <p>
+                I speak Spanish fluently, so I can also create websites in Spanish.
+            </p>
+
+        </article>
+
     </div>
+
 </main>
 
-<footer>© 2025 Lucas Lara Peyrière – All rights reserved</footer>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © 2025 Lucas Lara Peyrière – All rights reserved
+
+</footer>
+
 
 <script>
-/* ------------------- THEME TOGGLE ------------------- */
-const toggle = document.querySelector('.theme-toggle');
-const savedTheme = localStorage.getItem('theme');
-if(savedTheme === 'dark') {
-    document.body.classList.add('dark');
-    toggle.textContent = '☀️';
-}
-toggle.addEventListener('click', ()=>{
-    document.body.classList.toggle('dark');
-    toggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
-    localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
-});
 
-/* ------------------- LANGUE ------------------- */
-const langBtn = document.querySelector('.lang-toggle');
-const savedLang = localStorage.getItem('lang') || 'fr';
-const page = window.location.pathname.split('/').pop();
+/* =====================================
+   LANGUAGE SYSTEM (EN / FR / ES)
+===================================== */
+
 const pages = {
-    accueil: { fr: 'accueil_fr.html', es: 'accueil_es.html', en: 'home_en.html' },
-    competences: { fr: 'competences_fr.html', es: 'competencias_es.html', en: 'skills_en.html' },
-    projets: { fr: 'projets_fr.html', es: 'proyectos_es.html', en: 'projects_en.html' },
-    contact: { fr: 'contact_fr.html', es: 'contacto_es.html', en: 'contact_en.html' }
+
+    home: {
+        en: "home_en.html",
+        fr: "accueil_fr.html",
+        es: "accueil_es.html"
+    },
+
+    skills: {
+        en: "skills_en.html",
+        fr: "competences_fr.html",
+        es: "habilidades_es.html"
+    },
+
+    projects: {
+        en: "projects_en.html",
+        fr: "projets_fr.html",
+        es: "proyectos_es.html"
+    },
+
+    contact: {
+        en: "contact_en.html",
+        fr: "contact_fr.html",
+        es: "contacto_es.html"
+    }
+
 };
-let currentKey = null; 
-for(const key in pages){ 
-    if(Object.values(pages[key]).includes(page)) currentKey = key; 
+
+const currentFile = window.location.pathname
+    .split("/")
+    .pop()
+    .toLowerCase();
+
+let currentPage = null;
+let currentLanguage = null;
+
+for (const [page, translations] of Object.entries(pages)) {
+
+    for (const [language, filename] of Object.entries(translations)) {
+
+        if (filename.toLowerCase() === currentFile) {
+
+            currentPage = page;
+            currentLanguage = language;
+
+            break;
+        }
+    }
+
+    if (currentPage) break;
 }
-langBtn.textContent = savedLang.toUpperCase();
-if(currentKey && pages[currentKey][savedLang] !== page){ 
-    window.location.replace(pages[currentKey][savedLang]); 
-}
-langBtn.addEventListener('click', ()=>{
-    const newLang = savedLang==='fr'?'es':'fr';
-    localStorage.setItem('lang', newLang);
-    if(currentKey) window.location.href = pages[currentKey][newLang];
-});
-window.addEventListener('storage', (e)=>{ 
-    if(e.key==='lang'){ location.reload(); } 
-});
 
-/* ------------------- ANIMATIONS ------------------- */
-window.addEventListener('load', ()=>{
-    const h1 = document.querySelector('header h1');
-    const h2 = document.querySelector('main h2');
-    const cards = document.querySelectorAll('.card');
+const langButton = document.querySelector(".lang-toggle");
 
-    setTimeout(()=>{ h1.style.opacity=1; h1.style.transform='translateY(0)'; },100);
-    setTimeout(()=>{ h2.classList.add('show'); },400);
+const nextLanguage = {
+    en: "fr",
+    fr: "es",
+    es: "en"
+};
 
-    cards.forEach((card,i)=>{
-        setTimeout(()=>{
-            card.classList.add('show');
-            const h3 = card.querySelector('h3');
-            const p = card.querySelector('p');
-            setTimeout(()=>{ h3.classList.add('show'); },100);
-            setTimeout(()=>{ p.classList.add('show'); },300);
-        },700 + i*200);
+if (langButton && currentPage && currentLanguage) {
+
+    const targetLanguage = nextLanguage[currentLanguage];
+
+    langButton.textContent = currentLanguage.toUpperCase();
+
+    langButton.addEventListener("click", () => {
+
+        localStorage.setItem("lang", targetLanguage);
+
+        window.location.href = pages[currentPage][targetLanguage];
+
     });
 
-    /* ------------------- AUDIO TOGGLE ------------------- */
-    const audioToggles = document.querySelectorAll('.audio-toggle');
-    audioToggles.forEach(btn => {
-        const audio = btn.closest('.card').querySelector('.audio-player');
-        btn.addEventListener('click', ()=>{
-            if(audio.style.display === 'none' || audio.style.display === ''){
-                audio.style.display = 'block';
-                btn.textContent = '−';
-            } else {
-                audio.style.display = 'none';
-                btn.textContent = '+';
-            }
-        });
-    });
+}
+
+
+/* Synchronize language between tabs */
+
+window.addEventListener("storage", (event) => {
+
+    if (
+        event.key === "lang" &&
+        event.newValue &&
+        pages[currentPage]?.[event.newValue]
+    ) {
+
+        window.location.href = pages[currentPage][event.newValue];
+
+    }
+
 });
+
+
+/* =====================================
+   DARK MODE / LIGHT MODE
+===================================== */
+
+const themeButton = document.querySelector(".theme-toggle");
+
+function applyTheme(theme) {
+
+    const isDark = theme === "dark";
+
+    document.body.classList.toggle("dark", isDark);
+
+    themeButton.textContent = isDark ? "☀️" : "🌙";
+
+}
+
+// Restore saved theme
+
+applyTheme(localStorage.getItem("theme") || "light");
+
+// Change theme
+
+themeButton.addEventListener("click", () => {
+
+    const newTheme = document.body.classList.contains("dark")
+        ? "light"
+        : "dark";
+
+    localStorage.setItem("theme", newTheme);
+
+    applyTheme(newTheme);
+
+});
+
+// Synchronize theme between tabs
+
+window.addEventListener("storage", (event) => {
+
+    if (event.key === "theme") {
+
+        applyTheme(event.newValue || "light");
+
+    }
+
+});
+
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+window.addEventListener("load", () => {
+
+    const headerTitle = document.querySelector("header h1");
+
+    const sectionTitle = document.querySelector("main h2");
+
+    const navigationLinks = document.querySelectorAll("nav a");
+
+    const cards = document.querySelectorAll(".card");
+
+
+    // Header animation
+
+    setTimeout(() => {
+
+        headerTitle.classList.add("show");
+
+    }, 100);
+
+
+    // Navigation animation
+
+    navigationLinks.forEach((link, index) => {
+
+        setTimeout(() => {
+
+            link.classList.add("show");
+
+        }, 150 + index * 100);
+
+    });
+
+
+    // Main title animation
+
+    setTimeout(() => {
+
+        sectionTitle.classList.add("show");
+
+    }, 400);
+
+
+    // Cards animation
+
+    cards.forEach((card, index) => {
+
+        setTimeout(() => {
+
+            card.classList.add("show");
+
+            const title = card.querySelector("h3");
+
+            const description = card.querySelector("p");
+
+
+            setTimeout(() => {
+
+                title.classList.add("show");
+
+            }, 100);
+
+
+            setTimeout(() => {
+
+                description.classList.add("show");
+
+            }, 300);
+
+        }, 700 + index * 200);
+
+    });
+
+});
+
+
+/* =====================================
+   AUDIO PLAYER TOGGLE
+===================================== */
+
+document.querySelectorAll(".audio-toggle").forEach(button => {
+
+    const audio = button
+        .closest(".card")
+        .querySelector(".audio-player");
+
+    button.addEventListener("click", () => {
+
+        const isHidden =
+            getComputedStyle(audio).display === "none";
+
+        if (isHidden) {
+
+            audio.style.display = "block";
+
+            button.textContent = "−";
+
+            button.setAttribute("aria-expanded", "true");
+
+        } else {
+
+            audio.pause();
+
+            audio.style.display = "none";
+
+            button.textContent = "+";
+
+            button.setAttribute("aria-expanded", "false");
+
+        }
+
+    });
+
+});
+
 </script>
+
 </body>
 </html>
